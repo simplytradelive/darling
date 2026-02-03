@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ithaanu sherikkum ulla reply ennu njan kootum 💝</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Quicksand:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  /* ─── Reset & Variables ─── */
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg-top:      #fff0f3;
+    --bg-bottom:   #ffd6e0;
+    --rose:        #e84b6a;
+    --rose-light:  #f27a91;
+    --rose-dark:   #c63555;
+    --cream:       #fff5f7;
+    --text-main:   #6b2d3e;
+    --text-sub:    #b06278;
+    --shadow:      0 8px 32px rgba(200, 60, 90, .22);
+  }
+
+  /* ─── Body & Background ─── */
+  html, body {
+    height: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body {
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(165deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    position: relative;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* ─── Ambient Floating Hearts (background layer) ─── */
+  .ambient-heart {
+    position: fixed;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+    animation: floatUp linear infinite;
+  }
+  .ambient-heart svg { display: block; }
+
+  @keyframes floatUp {
+    0%   { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10%  { opacity: .18; }
+    90%  { opacity: .18; }
+    100% { transform: translateY(-120px) rotate(360deg); opacity: 0; }
+  }
+
+  /* ─── Card Container ─── */
+  .card {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 3.5rem 2.5rem 2.8rem;
+    background: rgba(255,255,255,.55);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,.7);
+    border-radius: 2.4rem;
+    box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,.8);
+    max-width: 440px;
+    width: 90%;
+    min-height: 280px;                       /* vertical room for NO to roam */
+    overflow: hidden;                        /* clip NO inside the card */
+    animation: cardIn .8s cubic-bezier(.22,1,.36,1) both;
+  }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(40px) scale(.94); }
+    to   { opacity: 1; transform: translateY(0)    scale(1);   }
+  }
+
+  /* ─── Floating heart above the card ─── */
+  .card-heart {
+    position: absolute;
+    top: -42px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: translateX(-50%) scale(1);    }
+    50%      { transform: translateX(-50%) scale(1.12); }
+  }
+
+  /* ─── Main Title ─── */
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: clamp(1.7rem, 5.5vw, 2.45rem);
+    color: var(--text-main);
+    line-height: 1.25;
+    letter-spacing: -.5px;
+    margin-bottom: .25rem;
+  }
+
+  /* ─── Sub text ─── */
+  .sub-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(.88rem, 2.4vw, 1.05rem);
+    color: var(--text-sub);
+    margin-bottom: 2rem;
+    letter-spacing: .3px;
+  }
+
+  /* ─── Buttons Row ─── */
+  .btn-row {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  /* ─── Shared Button ─── */
+  .btn {
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+    font-size: 1.15rem;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 50px;
+    padding: .82rem 2.2rem;
+    cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+    outline: none;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(255,255,255,.25) 0%, transparent 55%);
+    pointer-events: none;
+    border-radius: inherit;
+  }
+
+  /* ─── YES ─── */
+  #yesBtn {
+    background: linear-gradient(135deg, var(--rose-light), var(--rose));
+    color: #fff;
+    box-shadow: 0 4px 18px rgba(232,75,106,.4);
+  }
+  #yesBtn:hover {
+    transform: translateY(-3px) scale(1.06);
+    box-shadow: 0 6px 24px rgba(232,75,106,.5);
+  }
+  #yesBtn:active {
+    transform: translateY(0) scale(.97);
+  }
+
+  /* ─── NO ─── */
+  #noBtn {
+    background: linear-gradient(135deg, #f5c6d0, #eea4b5);
+    color: var(--rose-dark);
+    box-shadow: 0 4px 14px rgba(200, 60, 90, .18);
+    /* movement is lerped in JS every frame – no CSS transition needed */
+    transition: box-shadow .2s ease;
+  }
+  #noBtn:hover {
+    box-shadow: 0 6px 20px rgba(200, 60, 90, .3);
+  }
+  /* Once the loop starts the button is positioned absolutely inside .card */
+  #noBtn.drifting {
+    position: absolute;
+    z-index: 5;
+  }
+
+  /* ─── Invisible intercept shield over the whole card ─── 
+     Normally transparent to pointers. JS flips it on the moment
+     the NO button is in danger so nothing can ever land on it.   */
+  #shield {
+    position: absolute;
+    inset: 0;
+    z-index: 10;                /* above #noBtn's z-index: 5 */
+    pointer-events: none;       /* off by default            */
+    border-radius: inherit;     /* match card's rounded rect */
+  }
+  #shield.active {
+    pointer-events: auto;       /* eats every event on the card */
+  }
+
+  /* ─── Success Overlay ─── */
+  .success-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,230,235,.88);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .5s ease;
+  }
+  .success-overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .success-emoji {
+    font-size: 5rem;
+    animation: popIn .5s cubic-bezier(.34,1.56,.64,1) both;
+    margin-bottom: .6rem;
+  }
+  @keyframes popIn {
+    from { transform: scale(0); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+  }
+  .success-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: clamp(2rem, 7vw, 3.2rem);
+    color: var(--text-main);
+    animation: popIn .55s .12s cubic-bezier(.34,1.56,.64,1) both;
+  }
+  .success-sub {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 3vw, 1.25rem);
+    color: var(--text-sub);
+    margin-top: .4rem;
+    animation: popIn .55s .28s cubic-bezier(.34,1.56,.64,1) both;
+  }
+
+  /* ─── Confetti particle ─── */
+  .confetti {
+    position: fixed;
+    top: -20px;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    pointer-events: none;
+    z-index: 99;
+    animation: confettiFall linear forwards;
+  }
+  @keyframes confettiFall {
+    0%   { transform: translateY(0) rotate(0deg);   opacity: 1; }
+    80%  { opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ─── Celebration hearts (burst on YES click) ─── */
+  .burst-heart {
+    position: fixed;
+    pointer-events: none;
+    z-index: 98;
+    animation: burstFly ease-out forwards;
+  }
+  @keyframes burstFly {
+    0%   { transform: translate(0,0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+  }
+
+  /* ─── Responsive touch-safe nudge zone ─── */
+  /* (handled purely in JS) */
+</style>
+</head>
+<body>
+
+<!-- ─── Ambient Hearts (injected by JS) ─── -->
+
+<!-- ─── Main Card ─── -->
+<div class="card" id="card">
+  <!-- small heart icon on top -->
+  <div class="card-heart">
+    <svg width="48" height="44" viewBox="0 0 48 44" fill="none">
+      <path d="M24 40.5S3 27.2 3 16.5C3 10.7 7.7 6 13.5 6c3.4 0 6.4 1.8 8 4.5 1.6-2.7 4.6-4.5 8-4.5C35.3 6 40 10.7 40 16.5c0 10.7-16 18-16 18z" fill="url(#hGrad)"/>
+      <defs>
+        <linearGradient id="hGrad" x1="3" y1="6" x2="40" y2="40.5">
+          <stop offset="0%" stop-color="#f27a91"/>
+          <stop offset="100%" stop-color="#e84b6a"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+
+  <!-- invisible pointer-event shield; activated by JS -->
+  <div id="shield"></div>
+
+  <h1>Munkykku enne<br>ishtam aano?</h1>
+  <p class="sub-text">no parayaan nokkanda</p>
+
+  <div class="btn-row">
+    <button class="btn" id="yesBtn">Yes</button>
+    <button class="btn" id="noBtn">No</button>
+  </div>
+</div>
+
+<!-- ─── Success Overlay ─── -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-emoji">💖</div>
+  <div class="success-title">oduvil samathichallo!</div>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ════════════════════════════════════════════════════
+     REFS
+     ════════════════════════════════════════════════════ */
+  const noBtn  = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const overlay = document.getElementById("successOverlay");
+  const card   = document.getElementById("card");
+  const shield = document.getElementById("shield");
+
+  // YES must sit above the shield (z:10) so it stays clickable always
+  yesBtn.style.position = "relative";
+  yesBtn.style.zIndex   = "11";
+
+  /* ════════════════════════════════════════════════════
+     AMBIENT FLOATING HEARTS
+     ════════════════════════════════════════════════════ */
+  const heartSVG = (size, color) =>
+    `<svg width="${size}" height="${size}" viewBox="0 0 48 44" fill="none">
+       <path d="M24 40.5S3 27.2 3 16.5C3 10.7 7.7 6 13.5 6c3.4 0 6.4 1.8 8 4.5 1.6-2.7 4.6-4.5 8-4.5C35.3 6 40 10.7 40 16.5c0 10.7-16 18-16 18z" fill="${color}"/>
+     </svg>`;
+
+  const ambientColors = ["#f9b4c2","#f27a91","#e84b6a","#ffd1db","#f5a0b3"];
+  for (let i = 0; i < 14; i++) {
+    const el   = document.createElement("div");
+    const size = 18 + Math.random() * 28;
+    el.className = "ambient-heart";
+    el.innerHTML = heartSVG(size, ambientColors[i % ambientColors.length]);
+    el.style.left              = Math.random() * 100 + "vw";
+    el.style.animationDuration = (12 + Math.random() * 18) + "s";
+    el.style.animationDelay    = -(Math.random() * 20)      + "s";
+    document.body.appendChild(el);
+  }
+
+  /* ════════════════════════════════════════════════════
+     NO-BUTTON  –  smooth drift, unclickable
+     ════════════════════════════════════════════════════ */
+
+  // ── live state (card-local coords) ──
+  let mouse      = { x: -9999, y: -9999 };
+  let btnPos     = { x: 0, y: 0 };
+  let target     = { x: 0, y: 0 };
+  let wanderT    = 0;
+  let drifting   = false;
+  let burstFrames = 0;          // counts down during the initial escape burst
+
+  // ── tuning ──
+  const PROXIMITY    = 60;
+  const REPEL_DIST   = 160;
+  const LERP_NEAR    = 0.055;   // lazy drift (normal)
+  const LERP_FAR     = 0.035;
+  const LERP_BURST   = 0.28;    // fast escape for the first burst frames
+  const BURST_COUNT  = 22;      // how many frames the burst lasts
+  const WANDER_AMP   = 18;
+  const WANDER_SPD   = 0.8;
+
+  // ── helpers ──
+  function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+  function btnSize()        { return { w: noBtn.offsetWidth, h: noBtn.offsetHeight }; }
+
+  function clampInCard(x, y) {
+    const { w, h } = btnSize();
+    const pad = 10;
+    return {
+      x: clamp(x, pad, card.clientWidth  - w - pad),
+      y: clamp(y, pad, card.clientHeight - h - pad)
+    };
+  }
+
+  function inProximity(px, py) {
+    const r  = noBtn.getBoundingClientRect();
+    const cx = r.left + r.width  / 2;
+    const cy = r.top  + r.height / 2;
+    return Math.abs(px - cx) < (r.width  / 2 + PROXIMITY)
+        && Math.abs(py - cy) < (r.height / 2 + PROXIMITY);
+  }
+
+  // ── detach: lift button out of flow + activate shield ──
+  function detach() {
+    const cardR = card.getBoundingClientRect();
+    const btnR  = noBtn.getBoundingClientRect();
+    btnPos.x = btnR.left - cardR.left;
+    btnPos.y = btnR.top  - cardR.top;
+    target.x = btnPos.x;
+    target.y = btnPos.y;
+
+    noBtn.classList.add("drifting");
+    noBtn.style.left = btnPos.x + "px";
+    noBtn.style.top  = btnPos.y + "px";
+
+    // ── shield ON → no pointer event can ever reach #noBtn again ──
+    shield.classList.add("active");
+
+    drifting     = true;
+    burstFrames  = BURST_COUNT;   // kick off the fast-escape phase
+    requestAnimationFrame(loop);
+  }
+
+  // ── per-frame loop ──
+  // Continuous time counter — drives the orbit even when mouse is far away
+  let orbitT = 0;
+
+  function loop() {
+    if (overlay.classList.contains("show")) return;
+
+    orbitT     += 0.022;                       // orbit speed (always ticking)
+    wanderT    += 0.016 * WANDER_SPD;
+
+    const { w, h } = btnSize();
+    const cardR    = card.getBoundingClientRect();
+    const cW       = card.clientWidth;
+    const cH       = card.clientHeight;
+    const pad      = 12;
+
+    // ── 1. Base orbit: Lissajous figure-eight centred in the card ──
+    //    This runs ALWAYS, giving the button a path it can never leave.
+    const orbitCx   = cW  / 2;
+    const orbitCy   = cH  / 2;
+    const orbitRadX = (cW  - w - pad * 2) * 0.38;   // how wide the figure-8 stretches
+    const orbitRadY = (cH  - h - pad * 2) * 0.34;
+
+    const orbitX = orbitCx + orbitRadX * Math.sin(orbitT);           // Lissajous x
+    const orbitY = orbitCy + orbitRadY * Math.sin(orbitT * 2 + 0.5); // 2:1 ratio = figure-8
+
+    // Convert orbit centre to top-left
+    let baseX = orbitX - w / 2;
+    let baseY = orbitY - h / 2;
+
+    // ── 2. Repulsion layer: pushed AWAY from the mouse when close ──
+    const bCxS = cardR.left + btnPos.x + w / 2;   // current btn centre, screen
+    const bCyS = cardR.top  + btnPos.y + h / 2;
+
+    const dx   = bCxS - mouse.x;
+    const dy   = bCyS - mouse.y;
+    const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+
+    // Repulsion only kicks in when the mouse is within a generous radius
+    const REPEL_RADIUS = 220;
+    const strength = Math.max(0, 1 - dist / REPEL_RADIUS);   // smooth 1→0 falloff
+
+    const ux = dx / dist;
+    const uy = dy / dist;
+
+    // Push the orbit target away; magnitude scales with closeness
+    const pushAmt = REPEL_DIST * strength;
+    target.x = baseX + ux * pushAmt;
+    target.y = baseY + uy * pushAmt;
+
+    // ── 3. Clamp inside card ──
+    const c  = clampInCard(target.x, target.y);
+    target.x = c.x;
+    target.y = c.y;
+
+    // ── 4. Lerp current pos → target ──
+    //   burst phase right after detach, then normal lazy drift
+    let lerp;
+    if (burstFrames > 0) {
+      lerp = LERP_BURST;
+      burstFrames--;
+    } else {
+      // Faster lerp when mouse is close (button reacts quicker to repulsion)
+      lerp = strength > 0.05 ? LERP_NEAR : LERP_FAR;
+    }
+
+    btnPos.x += (target.x - btnPos.x) * lerp;
+    btnPos.y += (target.y - btnPos.y) * lerp;
+
+    noBtn.style.left = btnPos.x + "px";
+    noBtn.style.top  = btnPos.y + "px";
+
+    requestAnimationFrame(loop);
+  }
+
+  // ── pointer listeners (mouse) ──
+  document.addEventListener("mousemove", (e) => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+    if (!drifting && !overlay.classList.contains("show") && inProximity(e.clientX, e.clientY)) {
+      detach();
+    }
+  });
+
+  // ── pointer listeners (touch) ──
+  function onTouch(e) {
+    if (e.touches.length === 0) return;
+    const t = e.touches[0];
+    mouse.x = t.clientX;
+    mouse.y = t.clientY;
+    if (!drifting && !overlay.classList.contains("show") && inProximity(t.clientX, t.clientY)) {
+      detach();
+    }
+  }
+  document.addEventListener("touchstart", onTouch, { passive: true });
+  document.addEventListener("touchmove",  onTouch, { passive: true });
+
+  // ── hard block on #noBtn itself (belt & suspenders) ──
+  // Stops the native click/tap entirely — shield already blocks it,
+  // but this catches the micro-window before the shield is active.
+  noBtn.addEventListener("pointerdown", (e) => { e.preventDefault(); e.stopPropagation(); if (!drifting) detach(); }, true);
+  noBtn.addEventListener("click",       (e) => { e.preventDefault(); e.stopPropagation(); }, true);
+  noBtn.addEventListener("touchstart",  (e) => { e.preventDefault(); e.stopPropagation(); if (!drifting) detach(); }, { capture: true });
+  noBtn.addEventListener("touchend",    (e) => { e.preventDefault(); e.stopPropagation(); }, { capture: true });
+
+  /* ════════════════════════════════════════════════════
+     YES CLICK  –  celebration
+     ════════════════════════════════════════════════════ */
+  yesBtn.addEventListener("click", celebrate);
+
+  function celebrate() {
+    overlay.classList.add("show");
+    launchConfetti();
+    launchBurstHearts();
+  }
+
+  /* ── Confetti ── */
+  function launchConfetti() {
+    const colors = ["#e84b6a","#f27a91","#fff0f3","#ffd1db","#c63555","#ffe0e8","#ff6b8a"];
+    for (let i = 0; i < 80; i++) {
+      setTimeout(() => {
+        const el = document.createElement("div");
+        el.className = "confetti";
+        el.style.left            = Math.random() * 100 + "vw";
+        el.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        el.style.width           = (6 + Math.random() * 8) + "px";
+        el.style.height          = (6 + Math.random() * 8) + "px";
+        el.style.borderRadius    = Math.random() > .5 ? "50%" : "2px";
+        const dur = 1.5 + Math.random() * 1.5;
+        el.style.animationDuration = dur + "s";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), dur * 1000 + 50);
+      }, Math.random() * 600);
+    }
+  }
+
+  /* ── Burst Hearts ── */
+  function launchBurstHearts() {
+    const cx = window.innerWidth  / 2;
+    const cy = window.innerHeight / 2;
+    const sizes  = [24, 30, 20, 36, 28, 22, 32];
+    const colors = ["#e84b6a","#f27a91","#c63555","#ff7a94","#f9b4c2"];
+    for (let i = 0; i < 18; i++) {
+      setTimeout(() => {
+        const el   = document.createElement("div");
+        el.className = "burst-heart";
+        const size = sizes[i % sizes.length];
+        el.innerHTML = heartSVG(size, colors[i % colors.length]);
+        el.style.left = cx - size / 2 + "px";
+        el.style.top  = cy - size / 2 + "px";
+
+        const angle = Math.random() * Math.PI * 2;
+        const dist  = 80 + Math.random() * 220;
+        el.style.setProperty("--tx", (Math.cos(angle) * dist) + "px");
+        el.style.setProperty("--ty", (Math.sin(angle) * dist) + "px");
+
+        const dur = .7 + Math.random() * .6;
+        el.style.animationDuration = dur + "s";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), dur * 1000 + 50);
+      }, Math.random() * 300);
+    }
+  }
+
+})();
+</script>
+</body>
+</html>
